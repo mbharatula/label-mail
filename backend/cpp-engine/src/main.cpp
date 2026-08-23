@@ -1,5 +1,4 @@
 #include <iostream>
-#include <fstream>
 #include <json.hpp>
 
 #include "rule_matcher.hpp"
@@ -8,38 +7,51 @@ using json = nlohmann::json;
 
 int main() {
 
-    json email = {
-        {"sender", "orders@amazon.in"},
-        {"subject", "Your order has shipped"},
-        {"has_attachment", true}
-    };
+    try {
 
-    std::ifstream rulesFile("../rules/rules.json");
+        json request;
+        std::cin >> request;
 
-    if (!rulesFile.is_open()) {
-        std::cerr << "Failed to open rules.json\n";
-        return 1;
-    }
+        if (!request.contains("email") ||
+            !request.contains("rules")) {
 
-    json rules;
-    rulesFile >> rules;
+            json response = {
+                {"matched", false},
+                {"categories", json::array()},
+                {"error", "Request must contain email and rules"}
+            };
 
-    RuleMatcher matcher;
+            std::cout << response.dump() << '\n';
 
-    std::vector<std::string> categories =
-        matcher.match(email, rules);
-
-    if (categories.empty()) {
-
-        std::cout << "No category matched.\n";
-
-    } else {
-
-        std::cout << "Categories:\n";
-
-        for (const auto& category : categories) {
-            std::cout << "- " << category << '\n';
+            return 1;
         }
+
+        const json& email = request["email"];
+        const json& rules = request["rules"];
+
+        RuleMatcher matcher;
+
+        std::vector<std::string> categories =
+            matcher.match(email, rules);
+
+        json response = {
+            {"matched", !categories.empty()},
+            {"categories", categories}
+        };
+
+        std::cout << response.dump() << '\n';
+
+    } catch (const json::parse_error&) {
+
+        json response = {
+            {"matched", false},
+            {"categories", json::array()},
+            {"error", "Invalid JSON input"}
+        };
+
+        std::cout << response.dump() << '\n';
+
+        return 1;
     }
 
     return 0;
