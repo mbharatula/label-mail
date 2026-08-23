@@ -1,0 +1,42 @@
+{
+    "rules": [
+        {
+            "category": "Shopping",
+            "logic": "AND",
+            "conditions": [
+                {
+                    "field": "sender",
+                    "operator": "contains",
+                    "value": "amazon"
+                },
+                {
+                    "field": "subject",
+                    "operator": "contains",
+                    "value": "order"
+                }
+            ]
+        },
+        {
+            "category": "Documents",
+            "logic": "AND",
+            "conditions": [
+                {
+                    "field": "has_attachment",
+                    "operator": "equals",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "category": "Amazon",
+            "logic": "AND",
+            "conditions": [
+                {
+                    "field": "sender",
+                    "operator": "regex",
+                    "value": ".*@amazon\\.(com|in)"
+                }
+            ]
+        }
+    ]
+}

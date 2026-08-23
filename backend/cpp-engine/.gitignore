@@ -1,0 +1,55 @@
+# Build directories
+build/
+bin/
+obj/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.ninja
+ninja.log
+
+# Compiled binaries and objects
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.lo
+*.la
+*.class
+
+# Debug and profiling artifacts
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*.gcda
+*.gcno
+*.gcov
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated local config / credentials
+config/credentials.json
+config/token.json
+
+# If you want to keep a generated build dir but ignore its contents, use:
+# build/*
+# !build/.gitkeep

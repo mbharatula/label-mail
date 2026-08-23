@@ -1,0 +1,30 @@
+email-categorizer/
+│
+├── config/
+│   ├── credentials.json
+│   ├── token.json
+│   └── .env
+│
+├── rules/
+│   └── rules.json
+│
+├── node-gateway/
+│   ├── package.json
+│   └── src/
+│       ├── auth.js
+│       ├── gmail_client.js
+│       ├── engine_bridge.js
+│       └── index.js
+│
+├── cpp-engine/
+│   ├── CMakeLists.txt
+│   ├── include/
+│   │   └── rule_matcher.hpp
+│   ├── src/
+│   │   ├── main.cpp
+│   │   └── rule_matcher.cpp
+│   └── third_party/
+│       └── json.hpp
+│
+├── .gitignore
+└── README.md
