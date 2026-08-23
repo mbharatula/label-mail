@@ -8,7 +8,8 @@
     "test-engine": "node tests/test_engine.js",
     "test-auth": "node tests/test_auth.js",
     "test-gmail": "node tests/test_gmail.js",
-    "test-gmail-engine": "node tests/test_gmail_engine.js"
+    "test-gmail-engine": "node tests/test_gmail_engine.js",
+    "test-labels": "node tests/test_labels.js"
 },
   "keywords": [],
   "author": "",

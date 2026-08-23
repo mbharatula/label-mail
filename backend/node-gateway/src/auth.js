@@ -25,7 +25,7 @@ const tokenPath = path.join(
 );
 
 const SCOPES = [
-    "https://www.googleapis.com/auth/gmail.metadata"
+    "https://www.googleapis.com/auth/gmail.modify"
 ];
 
 async function loadCredentials() {
