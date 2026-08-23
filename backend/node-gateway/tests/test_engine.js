@@ -1,4 +1,4 @@
-import { evaluateEmail } from "./engine_bridge.js";
+import { evaluateEmail } from "../src/engine_bridge.js";
 const email = {
     sender: "orders@amazon.in",
     subject: "Your order has shipped",

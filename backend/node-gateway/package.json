@@ -3,12 +3,20 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
+"scripts": {
     "start": "node src/server.js",
-    "test-engine": "node src/test_engine.js"
-  },
+    "test-engine": "node tests/test_engine.js",
+    "test-auth": "node tests/test_auth.js",
+    "test-gmail": "node tests/test_gmail.js",
+    "test-gmail-engine": "node tests/test_gmail_engine.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@google-cloud/local-auth": "^3.0.1",
+    "google-auth-library": "^11.0.2",
+    "googleapis": "^176.0.0"
+  }
 }
