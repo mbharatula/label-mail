@@ -3,21 +3,24 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-"scripts": {
+  "scripts": {
     "start": "node src/server.js",
     "test-engine": "node tests/test_engine.js",
     "test-auth": "node tests/test_auth.js",
     "test-gmail": "node tests/test_gmail.js",
     "test-gmail-engine": "node tests/test_gmail_engine.js",
     "test-labels": "node tests/test_labels.js",
-    "test-process-email": "node tests/test_process_email.js"
-},
+    "test-process-email": "node tests/test_process_email.js",
+    "test-process-messages": "node tests/test_process_messages.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
     "@google-cloud/local-auth": "^3.0.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
     "google-auth-library": "^11.0.2",
     "googleapis": "^176.0.0"
   }

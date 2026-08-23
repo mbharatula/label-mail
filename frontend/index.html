@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Label Mail</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Label Mail</h1>
+
+        <p class="subtitle">
+            Automatically organize your Gmail using your rules.
+        </p>
+
+
+        <section class="card">
+
+            <label for="limit">
+                Number of emails to process
+            </label>
+
+            <input
+                id="limit"
+                type="number"
+                min="1"
+                value="50"
+            >
+
+            <button id="processButton">
+                Process Emails
+            </button>
+
+        </section>
+
+
+        <section
+            id="status"
+            class="card status hidden"
+        >
+
+            <h2>Processing Result</h2>
+
+            <div class="stats">
+
+                <div>
+                    <span>Total</span>
+                    <strong id="total">0</strong>
+                </div>
+
+                <div>
+                    <span>Processed</span>
+                    <strong id="processed">0</strong>
+                </div>
+
+                <div>
+                    <span>Matched</span>
+                    <strong id="matched">0</strong>
+                </div>
+
+                <div>
+                    <span>Failed</span>
+                    <strong id="failed">0</strong>
+                </div>
+
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
