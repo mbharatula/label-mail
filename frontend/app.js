@@ -1,40 +1,82 @@
+const API_URL = "http://localhost:3000";
+
+
+// --------------------------------------------------
+// Elements
+// --------------------------------------------------
+
+const emailLimit =
+    document.getElementById("emailLimit");
+
 const processButton =
     document.getElementById("processButton");
 
-const limitInput =
-    document.getElementById("limit");
-
-const statusSection =
-    document.getElementById("status");
-
-const totalElement =
+const total =
     document.getElementById("total");
 
-const processedElement =
+const processed =
     document.getElementById("processed");
 
-const matchedElement =
+const matched =
     document.getElementById("matched");
 
-const failedElement =
+const failed =
     document.getElementById("failed");
 
-const messageElement =
-    document.getElementById("message");
 
+const rulesList =
+    document.getElementById("rulesList");
+
+const showRuleFormButton =
+    document.getElementById(
+        "showRuleFormButton"
+    );
+
+const ruleForm =
+    document.getElementById("ruleForm");
+
+const addRuleButton =
+    document.getElementById("addRuleButton");
+
+const cancelRuleButton =
+    document.getElementById(
+        "cancelRuleButton"
+    );
+
+const addConditionButton =
+    document.getElementById(
+        "addConditionButton"
+    );
+
+const conditionsContainer =
+    document.getElementById(
+        "conditionsContainer"
+    );
+
+const ruleName =
+    document.getElementById("ruleName");
+
+const ruleCategory =
+    document.getElementById(
+        "ruleCategory"
+    );
+
+const ruleLogic =
+    document.getElementById("ruleLogic");
+
+
+// --------------------------------------------------
+// Process emails
+// --------------------------------------------------
 
 processButton.addEventListener(
     "click",
     async () => {
 
         const limit =
-            Number(limitInput.value);
+            Number(emailLimit.value);
 
-
-        if (
-            !Number.isInteger(limit) ||
-            limit <= 0
-        ) {
+        if (!Number.isInteger(limit) || limit <= 0) {
 
             alert(
                 "Enter a valid number of emails."
@@ -43,25 +85,15 @@ processButton.addEventListener(
             return;
         }
 
-
         processButton.disabled = true;
-
         processButton.textContent =
             "Processing...";
-
-        statusSection.classList.remove(
-            "hidden"
-        );
-
-        messageElement.textContent =
-            "Processing your emails...";
-
 
         try {
 
             const response =
                 await fetch(
-                    "http://localhost:3000/api/process",
+                    `${API_URL}/api/process`,
                     {
                         method: "POST",
 
@@ -76,39 +108,34 @@ processButton.addEventListener(
                     }
                 );
 
-
-            const data =
+            const result =
                 await response.json();
-
 
             if (!response.ok) {
 
                 throw new Error(
-                    data.error ||
-                    "Processing failed."
+                    result.error ||
+                    "Processing failed"
                 );
             }
 
+            total.textContent =
+                result.total;
 
-            totalElement.textContent =
-                data.total;
+            processed.textContent =
+                result.processed;
 
-            processedElement.textContent =
-                data.processed;
+            matched.textContent =
+                result.matched;
 
-            matchedElement.textContent =
-                data.matched;
-
-            failedElement.textContent =
-                data.failed;
-
-            messageElement.textContent =
-                "Processing complete.";
+            failed.textContent =
+                result.failed;
 
         } catch (error) {
 
-            messageElement.textContent =
-                `Error: ${error.message}`;
+            console.error(error);
+
+            alert(error.message);
 
         } finally {
 
@@ -119,3 +146,471 @@ processButton.addEventListener(
         }
     }
 );
+
+
+// --------------------------------------------------
+// Load rules
+// --------------------------------------------------
+
+async function loadRules() {
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/rules`
+            );
+
+        const rules =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                rules.error ||
+                "Failed to load rules"
+            );
+        }
+
+        renderRules(rules);
+
+    } catch (error) {
+
+        console.error(error);
+
+        rulesList.textContent =
+            "Failed to load rules.";
+    }
+}
+
+
+// --------------------------------------------------
+// Render rules
+// --------------------------------------------------
+
+function renderRules(rules) {
+
+    rulesList.innerHTML = "";
+
+    if (rules.length === 0) {
+
+        rulesList.textContent =
+            "No rules yet.";
+
+        return;
+    }
+
+    for (const rule of rules) {
+
+        const ruleElement =
+            document.createElement("div");
+
+        ruleElement.className = "rule";
+
+
+        const name =
+            document.createElement("div");
+
+        name.className =
+            "rule-name";
+
+        name.textContent =
+            `${rule.name} → ${rule.category}`;
+
+
+        const details =
+            document.createElement("div");
+
+        details.className =
+            "rule-details";
+
+
+        const conditions =
+            rule.conditions ?? [];
+
+
+        details.textContent =
+            conditions
+                .map(condition =>
+                    `${condition.field} ${condition.operator} "${condition.value}"`
+                )
+                .join(
+                    ` ${rule.logic ?? "AND"} `
+                );
+
+
+        ruleElement.appendChild(name);
+
+        ruleElement.appendChild(details);
+
+        rulesList.appendChild(
+            ruleElement
+        );
+    }
+}
+
+
+// --------------------------------------------------
+// Create condition row
+// --------------------------------------------------
+
+function createConditionRow() {
+
+    const row =
+        document.createElement("div");
+
+    row.className =
+        "condition-row";
+
+
+    // Field
+
+    const field =
+        document.createElement("select");
+
+    field.className =
+        "condition-field";
+
+    field.innerHTML = `
+        <option value="sender">
+            Sender
+        </option>
+
+        <option value="subject">
+            Subject
+        </option>
+
+        <option value="has_attachment">
+            Has Attachment
+        </option>
+    `;
+
+
+    // Operator
+
+    const operator =
+        document.createElement("select");
+
+    operator.className =
+        "condition-operator";
+
+    operator.innerHTML = `
+        <option value="contains">
+            Contains
+        </option>
+
+        <option value="equals">
+            Equals
+        </option>
+
+        <option value="starts_with">
+            Starts With
+        </option>
+
+        <option value="ends_with">
+            Ends With
+        </option>
+
+        <option value="regex">
+            Regex
+        </option>
+    `;
+
+
+    // Value
+
+    const value =
+        document.createElement("input");
+
+    value.type = "text";
+
+    value.className =
+        "condition-value";
+
+    value.placeholder =
+        "Value";
+
+
+    // Remove button
+
+    const removeButton =
+        document.createElement("button");
+
+    removeButton.type =
+        "button";
+
+    removeButton.textContent =
+        "Remove";
+
+    removeButton.className =
+        "secondary";
+
+
+    removeButton.addEventListener(
+        "click",
+        () => {
+
+            row.remove();
+
+        }
+    );
+
+
+    row.appendChild(field);
+
+    row.appendChild(operator);
+
+    row.appendChild(value);
+
+    row.appendChild(removeButton);
+
+
+    return row;
+}
+
+
+// --------------------------------------------------
+// Add condition
+// --------------------------------------------------
+
+addConditionButton.addEventListener(
+    "click",
+    () => {
+
+        const row =
+            createConditionRow();
+
+        conditionsContainer.appendChild(
+            row
+        );
+    }
+);
+
+
+// --------------------------------------------------
+// Show rule form
+// --------------------------------------------------
+
+showRuleFormButton.addEventListener(
+    "click",
+    () => {
+
+        ruleForm.classList.remove(
+            "hidden"
+        );
+
+        showRuleFormButton.style.display =
+            "none";
+
+
+        // Start with one condition
+
+        conditionsContainer.innerHTML = "";
+
+        conditionsContainer.appendChild(
+            createConditionRow()
+        );
+    }
+);
+
+
+// --------------------------------------------------
+// Cancel rule form
+// --------------------------------------------------
+
+cancelRuleButton.addEventListener(
+    "click",
+    () => {
+
+        hideRuleForm();
+    }
+);
+
+
+// --------------------------------------------------
+// Hide rule form
+// --------------------------------------------------
+
+function hideRuleForm() {
+
+    ruleForm.classList.add(
+        "hidden"
+    );
+
+    showRuleFormButton.style.display =
+        "inline-block";
+
+
+    ruleName.value = "";
+
+    ruleCategory.value = "";
+
+    ruleLogic.value = "AND";
+
+    conditionsContainer.innerHTML = "";
+}
+
+
+// --------------------------------------------------
+// Add rule
+// --------------------------------------------------
+
+addRuleButton.addEventListener(
+    "click",
+    async () => {
+
+        const name =
+            ruleName.value.trim();
+
+        const category =
+            ruleCategory.value.trim();
+
+        const logic =
+            ruleLogic.value;
+
+
+        if (!name || !category) {
+
+            alert(
+                "Enter a rule name and category."
+            );
+
+            return;
+        }
+
+
+        // Get all condition rows
+
+        const rows =
+            conditionsContainer.querySelectorAll(
+                ".condition-row"
+            );
+
+
+        if (rows.length === 0) {
+
+            alert(
+                "Add at least one condition."
+            );
+
+            return;
+        }
+
+
+        const conditions = [];
+
+
+        for (const row of rows) {
+
+            const field =
+                row.querySelector(
+                    ".condition-field"
+                ).value;
+
+            const operator =
+                row.querySelector(
+                    ".condition-operator"
+                ).value;
+
+            const value =
+                row.querySelector(
+                    ".condition-value"
+                ).value.trim();
+
+
+            if (!value) {
+
+                alert(
+                    "Every condition needs a value."
+                );
+
+                return;
+            }
+
+
+            conditions.push({
+                field,
+                operator,
+                value
+            });
+        }
+
+
+        const rule = {
+
+            name,
+
+            category,
+
+            logic,
+
+            conditions
+
+        };
+
+
+        console.log(
+            "Creating rule:",
+            rule
+        );
+
+
+        addRuleButton.disabled = true;
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_URL}/api/rules`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify(
+                            rule
+                        )
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.error ||
+                    "Failed to add rule"
+                );
+            }
+
+
+            hideRuleForm();
+
+            await loadRules();
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(error.message);
+
+        } finally {
+
+            addRuleButton.disabled = false;
+        }
+    }
+);
+
+
+// --------------------------------------------------
+// Initial load
+// --------------------------------------------------
+
+loadRules();

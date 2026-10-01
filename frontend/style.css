@@ -10,84 +10,136 @@ body {
 }
 
 .container {
-    width: min(600px, 90%);
-    margin: 80px auto;
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
 }
 
 h1 {
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #666;
     margin-bottom: 30px;
 }
 
-.card {
+h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+section {
     background: white;
-    padding: 24px;
-    border-radius: 10px;
+    padding: 20px;
     margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-input {
-    width: 100%;
-    padding: 10px;
-    font-size: 16px;
-    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
 }
 
 button {
-    width: 100%;
-    padding: 12px;
+    padding: 9px 14px;
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
     background: #222;
     color: white;
-    font-size: 16px;
     cursor: pointer;
 }
 
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+button:hover {
+    opacity: 0.85;
 }
 
-.status h2 {
-    margin-top: 0;
+button.secondary {
+    background: #ddd;
+    color: #222;
+}
+
+input,
+select {
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.process-row {
+    display: flex;
+    gap: 10px;
+}
+
+.process-row input {
+    width: 100px;
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    display: flex;
+    gap: 30px;
 }
 
 .stats div {
-    text-align: center;
-    padding: 12px;
-    background: #f5f5f5;
-    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .stats span {
-    display: block;
     font-size: 13px;
     color: #666;
-    margin-bottom: 5px;
 }
 
 .stats strong {
     font-size: 20px;
 }
 
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rule-form {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f7f7f7;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.rule-form > input {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.condition-row {
+    display: flex;
+    gap: 10px;
+}
+
+.condition-row input {
+    flex: 1;
+}
+
+.form-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
 .hidden {
     display: none;
+}
+
+.rule {
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.rule:last-child {
+    border-bottom: none;
+}
+
+.rule-name {
+    font-weight: bold;
+}
+
+.rule-details {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #555;
 }

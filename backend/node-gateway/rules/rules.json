@@ -1,0 +1,43 @@
+[
+    {
+        "name": "Job Alerts",
+        "category": "Job Alerts",
+        "logic": "AND",
+        "conditions": [
+            {
+                "field": "sender",
+                "operator": "contains",
+                "value": "linkedin"
+            }
+        ]
+    },
+    {
+        "name": "Amazon",
+        "category": "Shopping",
+        "logic": "AND",
+        "conditions": [
+            {
+                "field": "sender",
+                "operator": "contains",
+                "value": "amazon"
+            }
+        ]
+    },
+    {
+        "name": "asd",
+        "category": "dsa",
+        "logic": "AND",
+        "conditions": [
+            {
+                "field": "sender",
+                "operator": "contains",
+                "value": "abc"
+            },
+            {
+                "field": "subject",
+                "operator": "contains",
+                "value": "ef"
+            }
+        ]
+    }
+]
