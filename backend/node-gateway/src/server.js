@@ -6,7 +6,8 @@ import { processMessages } from "./process_messages.js";
 import {
     getRules,
     addRule,
-    deleteRule
+    deleteRule,
+    updateRule
 } from "./rule_store.js";
 
 
@@ -136,6 +137,45 @@ app.delete("/api/rules/:id", async (req, res) => {
     }
 });
 
+// --------------------------------------------------
+// Update rule
+// --------------------------------------------------
+
+app.put("/api/rules/:id", async (req, res) => {
+
+    try {
+
+        const id = req.params.id;
+
+        const updatedRule = req.body;
+
+        const rule =
+            await updateRule(
+                id,
+                updatedRule
+            );
+
+        if (!rule) {
+
+            return res.status(404).json({
+                error: "Rule not found"
+            });
+        }
+
+        res.json(rule);
+
+    } catch (error) {
+
+        console.error(
+            "Failed to update rule:",
+            error
+        );
+
+        res.status(500).json({
+            error: error.message
+        });
+    }
+});
 // --------------------------------------------------
 // Process emails
 // --------------------------------------------------

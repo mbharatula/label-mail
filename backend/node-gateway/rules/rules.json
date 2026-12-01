@@ -11,5 +11,23 @@
             }
         ],
         "id": "5805b960-d7bb-4a86-96f3-3795e279a14c"
+    },
+    {
+        "name": "Amazon",
+        "category": "Shopping",
+        "logic": "AND",
+        "conditions": [
+            {
+                "field": "sender",
+                "operator": "contains",
+                "value": "amazon"
+            },
+            {
+                "field": "subject",
+                "operator": "contains",
+                "value": "order"
+            }
+        ],
+        "id": "d0efe26f-b293-45e5-a2ef-d3ba5ee3b4b8"
     }
 ]

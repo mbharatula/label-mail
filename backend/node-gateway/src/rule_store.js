@@ -136,3 +136,30 @@ export async function deleteRule(id) {
 
     return true;
 }
+// --------------------------------------------------
+// Update rule
+// --------------------------------------------------
+
+export async function updateRule(id, updatedRule) {
+
+    const rules =
+        await loadRules();
+
+    const index =
+        rules.findIndex(
+            rule => rule.id === id
+        );
+
+    if (index === -1) {
+        return null;
+    }
+
+    rules[index] = {
+        ...updatedRule,
+        id: id
+    };
+
+    await saveRules(rules);
+
+    return rules[index];
+}

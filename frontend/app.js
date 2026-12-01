@@ -1,5 +1,5 @@
 const API_URL = "http://localhost:3000";
-
+let editingRuleId = null;
 
 // --------------------------------------------------
 // Elements
@@ -193,7 +193,9 @@ function renderRules(rules) {
     rulesList.innerHTML = "";
 
     if (rules.length === 0) {
+
         rulesList.textContent = "No rules yet.";
+
         return;
     }
 
@@ -238,7 +240,34 @@ function renderRules(rules) {
 
 
         info.appendChild(name);
+
         info.appendChild(details);
+
+
+        // Action buttons
+
+        const actions =
+            document.createElement("div");
+
+        actions.className = "rule-actions";
+
+
+        // Edit button
+
+        const editButton =
+            document.createElement("button");
+
+        editButton.textContent = "Edit";
+
+        editButton.className = "edit-button";
+
+        editButton.addEventListener(
+            "click",
+            () => {
+
+                editRule(rule);
+            }
+        );
 
 
         // Delete button
@@ -261,19 +290,70 @@ function renderRules(rules) {
                 deleteButton.disabled = true;
 
                 try {
+
                     await deleteRule(rule.id);
+
+                    if (editingRuleId === rule.id) {
+                        hideRuleForm();
+                    }
+
                 } finally {
+
                     deleteButton.disabled = false;
                 }
             }
         );
 
 
+        actions.appendChild(editButton);
+
+        actions.appendChild(deleteButton);
+
+
         ruleElement.appendChild(info);
-        ruleElement.appendChild(deleteButton);
+
+        ruleElement.appendChild(actions);
+
 
         rulesList.appendChild(ruleElement);
     }
+}
+// --------------------------------------------------
+// Edit rule
+// --------------------------------------------------
+
+function editRule(rule) {
+
+    editingRuleId = rule.id;
+
+    ruleName.value = rule.name;
+
+    ruleCategory.value = rule.category;
+
+    ruleLogic.value = rule.logic ?? "AND";
+
+
+    conditionsContainer.innerHTML = "";
+
+
+    for (const condition of rule.conditions) {
+
+        conditionsContainer.appendChild(
+            createConditionRow(condition)
+        );
+    }
+
+
+    ruleForm.classList.remove("hidden");
+
+    showRuleFormButton.style.display = "none";
+
+    addRuleButton.textContent = "Update Rule";
+
+    ruleForm.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
 }
 // --------------------------------------------------
 // Delete rule
@@ -317,7 +397,7 @@ async function deleteRule(id) {
 // Create condition row
 // --------------------------------------------------
 
-function createConditionRow() {
+function createConditionRow(condition = null) {
 
     const row =
         document.createElement("div");
@@ -426,7 +506,14 @@ function createConditionRow() {
     row.appendChild(value);
 
     row.appendChild(removeButton);
+    if (condition) {
 
+        field.value = condition.field;
+
+        operator.value = condition.operator;
+
+        value.value = condition.value;
+    }
 
     return row;
 }
@@ -496,13 +583,14 @@ cancelRuleButton.addEventListener(
 
 function hideRuleForm() {
 
-    ruleForm.classList.add(
-        "hidden"
-    );
+    editingRuleId = null;
+
+    ruleForm.classList.add("hidden");
 
     showRuleFormButton.style.display =
         "inline-block";
 
+    addRuleButton.textContent = "Save Rule";
 
     ruleName.value = "";
 
@@ -623,22 +711,29 @@ addRuleButton.addEventListener(
 
         try {
 
-            const response =
-                await fetch(
-                    `${API_URL}/api/rules`,
-                    {
-                        method: "POST",
+        const url = editingRuleId
+            ? `${API_URL}/api/rules/${editingRuleId}`
+            : `${API_URL}/api/rules`;
 
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
+        const method = editingRuleId
+            ? "PUT"
+            : "POST";
 
-                        body: JSON.stringify(
-                            rule
-                        )
-                    }
-                );
+
+        const response =
+            await fetch(
+                url,
+                {
+                    method,
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify(rule)
+                }
+            );
 
 
             const result =

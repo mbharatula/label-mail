@@ -170,3 +170,17 @@ button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
+.rule-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.edit-button {
+    background: #444;
+    color: white;
+}
+
+.edit-button:hover {
+    background: #222;
+}
