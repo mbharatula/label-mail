@@ -9,35 +9,7 @@
                 "operator": "contains",
                 "value": "linkedin"
             }
-        ]
-    },
-    {
-        "name": "Amazon",
-        "category": "Shopping",
-        "logic": "AND",
-        "conditions": [
-            {
-                "field": "sender",
-                "operator": "contains",
-                "value": "amazon"
-            }
-        ]
-    },
-    {
-        "name": "asd",
-        "category": "dsa",
-        "logic": "AND",
-        "conditions": [
-            {
-                "field": "sender",
-                "operator": "contains",
-                "value": "abc"
-            },
-            {
-                "field": "subject",
-                "operator": "contains",
-                "value": "ef"
-            }
-        ]
+        ],
+        "id": "5805b960-d7bb-4a86-96f3-3795e279a14c"
     }
 ]

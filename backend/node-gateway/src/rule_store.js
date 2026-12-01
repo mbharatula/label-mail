@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { randomUUID } from "node:crypto";
 
 
 const __filename =
@@ -20,15 +21,28 @@ const rulesPath =
 
 
 // --------------------------------------------------
+// Save rules
+// --------------------------------------------------
+
+async function saveRules(rules) {
+
+    await fs.writeFile(
+        rulesPath,
+        JSON.stringify(
+            rules,
+            null,
+            4
+        ),
+        "utf-8"
+    );
+}
+
+
+// --------------------------------------------------
 // Load rules
 // --------------------------------------------------
 
 export async function loadRules() {
-
-    console.log(
-        "Loading rules from:",
-        rulesPath
-    );
 
     const data =
         await fs.readFile(
@@ -36,7 +50,32 @@ export async function loadRules() {
             "utf-8"
         );
 
-    return JSON.parse(data);
+    const rules = JSON.parse(data);
+
+    let modified = false;
+
+
+    // Assign IDs to existing rules
+
+    for (const rule of rules) {
+
+        if (!rule.id) {
+
+            rule.id = randomUUID();
+
+            modified = true;
+        }
+    }
+
+
+    // Save migrated rules
+
+    if (modified) {
+
+        await saveRules(rules);
+    }
+
+    return rules;
 }
 
 
@@ -59,17 +98,41 @@ export async function addRule(rule) {
     const rules =
         await loadRules();
 
-    rules.push(rule);
+    const newRule = {
+        ...rule,
+        id: randomUUID()
+    };
 
-    await fs.writeFile(
-        rulesPath,
-        JSON.stringify(
-            rules,
-            null,
-            4
-        ),
-        "utf-8"
-    );
+    rules.push(newRule);
 
-    return rule;
+    await saveRules(rules);
+
+    return newRule;
+}
+
+
+// --------------------------------------------------
+// Delete rule
+// --------------------------------------------------
+
+export async function deleteRule(id) {
+
+    const rules =
+        await loadRules();
+
+    const index =
+        rules.findIndex(
+            rule => rule.id === id
+        );
+
+    if (index === -1) {
+
+        return false;
+    }
+
+    rules.splice(index, 1);
+
+    await saveRules(rules);
+
+    return true;
 }

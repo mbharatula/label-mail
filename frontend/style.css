@@ -143,3 +143,30 @@ select {
     font-size: 14px;
     color: #555;
 }
+.rule {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.rule-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.delete-button {
+    background: #dc2626;
+    color: white;
+    flex-shrink: 0;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

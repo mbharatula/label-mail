@@ -193,10 +193,7 @@ function renderRules(rules) {
     rulesList.innerHTML = "";
 
     if (rules.length === 0) {
-
-        rulesList.textContent =
-            "No rules yet.";
-
+        rulesList.textContent = "No rules yet.";
         return;
     }
 
@@ -208,11 +205,18 @@ function renderRules(rules) {
         ruleElement.className = "rule";
 
 
+        // Rule information
+
+        const info =
+            document.createElement("div");
+
+        info.className = "rule-info";
+
+
         const name =
             document.createElement("div");
 
-        name.className =
-            "rule-name";
+        name.className = "rule-name";
 
         name.textContent =
             `${rule.name} → ${rule.category}`;
@@ -221,31 +225,90 @@ function renderRules(rules) {
         const details =
             document.createElement("div");
 
-        details.className =
-            "rule-details";
+        details.className = "rule-details";
 
-
-        const conditions =
-            rule.conditions ?? [];
-
+        const conditions = rule.conditions ?? [];
 
         details.textContent =
             conditions
                 .map(condition =>
                     `${condition.field} ${condition.operator} "${condition.value}"`
                 )
-                .join(
-                    ` ${rule.logic ?? "AND"} `
-                );
+                .join(` ${rule.logic ?? "AND"} `);
 
 
-        ruleElement.appendChild(name);
+        info.appendChild(name);
+        info.appendChild(details);
 
-        ruleElement.appendChild(details);
 
-        rulesList.appendChild(
-            ruleElement
+        // Delete button
+
+        const deleteButton =
+            document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete-button";
+
+        deleteButton.addEventListener(
+            "click",
+            async () => {
+
+                if (!confirm(`Delete rule "${rule.name}"?`)) {
+                    return;
+                }
+
+                deleteButton.disabled = true;
+
+                try {
+                    await deleteRule(rule.id);
+                } finally {
+                    deleteButton.disabled = false;
+                }
+            }
         );
+
+
+        ruleElement.appendChild(info);
+        ruleElement.appendChild(deleteButton);
+
+        rulesList.appendChild(ruleElement);
+    }
+}
+// --------------------------------------------------
+// Delete rule
+// --------------------------------------------------
+
+async function deleteRule(id) {
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/api/rules/${id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.error ||
+                "Failed to delete rule"
+            );
+        }
+
+        await loadRules();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message);
     }
 }
 

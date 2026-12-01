@@ -5,7 +5,8 @@ import { authorize } from "./auth.js";
 import { processMessages } from "./process_messages.js";
 import {
     getRules,
-    addRule
+    addRule,
+    deleteRule
 } from "./rule_store.js";
 
 
@@ -97,7 +98,43 @@ app.post("/api/rules", async (req, res) => {
         });
     }
 });
+// --------------------------------------------------
+// Delete rule
+// --------------------------------------------------
 
+app.delete("/api/rules/:id", async (req, res) => {
+
+    try {
+
+        const id = req.params.id;
+
+        const deleted =
+            await deleteRule(id);
+
+        if (!deleted) {
+
+            return res.status(404).json({
+                error: "Rule not found"
+            });
+        }
+
+        res.json({
+            success: true,
+            message: "Rule deleted successfully"
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Failed to delete rule:",
+            error
+        );
+
+        res.status(500).json({
+            error: error.message
+        });
+    }
+});
 
 // --------------------------------------------------
 // Process emails
