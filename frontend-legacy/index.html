@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Label Mail</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Label Mail</h1>
+
+
+        <!-- Process Emails -->
+
+        <section>
+
+            <h2>Process Emails</h2>
+
+            <div class="process-row">
+
+                <input
+                    id="emailLimit"
+                    type="number"
+                    min="1"
+                    value="50"
+                >
+
+                <button id="processButton">
+                    Process Emails
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Stats -->
+
+        <section>
+
+            <h2>Stats</h2>
+
+            <div class="stats">
+
+                <div>
+                    <span>Total</span>
+                    <strong id="total">0</strong>
+                </div>
+
+                <div>
+                    <span>Processed</span>
+                    <strong id="processed">0</strong>
+                </div>
+
+                <div>
+                    <span>Matched</span>
+                    <strong id="matched">0</strong>
+                </div>
+
+                <div>
+                    <span>Failed</span>
+                    <strong id="failed">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Rules -->
+
+        <section>
+
+            <div class="section-header">
+
+                <h2>Rules</h2>
+
+                <button id="showRuleFormButton">
+                    Add Rule
+                </button>
+
+            </div>
+
+
+            <!-- Add Rule Form -->
+
+            <div
+                id="ruleForm"
+                class="rule-form hidden"
+            >
+
+                <input
+                    id="ruleName"
+                    type="text"
+                    placeholder="Rule name"
+                >
+
+                <input
+                    id="ruleCategory"
+                    type="text"
+                    placeholder="Category"
+                >
+
+
+                <!-- Logic -->
+
+                <div class="logic-row">
+
+                    <label for="ruleLogic">
+                        Match conditions using:
+                    </label>
+
+                    <select id="ruleLogic">
+
+                        <option value="AND">
+                            AND
+                        </option>
+
+                        <option value="OR">
+                            OR
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Conditions -->
+
+                <div id="conditionsContainer">
+
+                    <!-- Conditions will be added here -->
+
+                </div>
+
+
+                <button
+                    id="addConditionButton"
+                    class="secondary"
+                >
+                    + Add Condition
+                </button>
+
+
+                <div class="form-buttons">
+
+                    <button id="addRuleButton">
+                        Save Rule
+                    </button>
+
+                    <button
+                        id="cancelRuleButton"
+                        class="secondary"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Rules List -->
+
+            <div id="rulesList">
+                Loading rules...
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
